@@ -1,3 +1,5 @@
+Go back: [[Horace framework redesign ideas]]
+
 # Matlab based distributed implementation
 
 AB has written several documents which are in the `Horace` and `Herbert` trees regarding a proposed architecture for implementing parallelisation of `Horace`/`Herbert` on a distributed computing system:
