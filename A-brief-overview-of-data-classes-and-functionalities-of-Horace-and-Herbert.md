@@ -1,0 +1,28 @@
+## A brief overview of Horace and Herbert
+
+A scientific overview of Horace is given in the [Horace paper](https://www.sciencedirect.com/science/article/pii/S016890021630777X#s0015).
+
+This is partly a legacy issue, as `Herbert` descended from the older libraries [`libisis`](http://www.libisis.org/Main_Page) and `mgenie`.
+
+`Herbert` contains:
+
+- The [`sigvar`](https://github.com/pace-neutrons/Herbert/tree/master/utilities/classes/%40sigvar) class which encapsulates the data and its variance (standard error squared). 
+This is used by all Horace and Herbert data classes (e.g. `dnd`, `sqw`, `IX_dataset_nd`) for arithmetic operations.
+- It has its own data classes for n-D data, `IX_dataset_#d` where `#` is `1`, `2`, or `3`.
+- Herbert handles all [plotting and graphics](https://github.com/pace-neutrons/Herbert/tree/master/graphics).
+Importantly, Horace data objects such as `dnd` and `sqw` are converted into `IX_dataset_nd` just before plotting.
+- Herbert contains the MultiFit class [`mfclass`](https://github.com/pace-neutrons/Herbert/tree/master/applications/multifit) which is used for fitting and modelling data.
+- Herbert contains the prototype distributed computing framework implementation [`MPIFramework`](https://github.com/pace-neutrons/Herbert/tree/master/classes/MPIFramework)
+- [(Older) file loaders](https://github.com/pace-neutrons/Herbert/tree/master/classes/data_loaders) for several different formats.
+The new `hdf` reader/writer is mostly implemented in Horace.
+
+`Horace` contains:
+
+- The [`sqw`](https://github.com/pace-neutrons/Horace/tree/master/sqw) object which is the main data structure of the project.
+- Methods, such as [`gen_sqw`](https://github.com/pace-neutrons/Horace/blob/master/algorithms/gen_sqw.m) to create an `sqw` object or file from multiple inelastic neutron scattering measurements.
+- Methods, such as [`cut_sqw`](https://github.com/pace-neutrons/Horace/blob/master/cut_sqw.m) to transform the data for plotting and fitting.
+- Functions for resolution convolution using [`TobyFit`](https://github.com/pace-neutrons/Horace/tree/master/Tobyfit/Tobyfit).
+- A [GUI](https://github.com/pace-neutrons/Horace/tree/master/GUI)
+- An interface, [`disp2sqw`](https://github.com/pace-neutrons/Horace/blob/master/disp2sqw.m) for external codes to be used to evaluate a model on the coordinates of the data.
+This is used by the [SpinW](https://github.com/SpinW/spinw/blob/master/swfiles/%40spinw/horace_sqw.m) interface.
+A wrapper also allows this to be used by `multifit` / `TobyFit` as in this [SpinW example](http://spinw.org/SpinWAndHorace/#/fe_fit4)
