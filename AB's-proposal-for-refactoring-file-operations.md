@@ -9,6 +9,12 @@ AB also presented a proposal to rewrite (refactor) parts of the core Matlab Hora
 - [MatlabHoraceDesign.pptx](https://github.com/pace-neutrons/Horace/blob/master/documentation/design_forV4/MatlabHoraceDesign.pptx)
 - [Matlab Horace redesign.docx](https://github.com/pace-neutrons/Horace/blob/master/documentation/design_forV4/Matlab%20Horace%20redesign.docx)
 
+This section will deal with a new proposed `iSQW` class to help with file handling.
+
+The [[AB's proposal for refactoring the sqw and dnd classes]] section deals with his ideas for `sqw`.
+
+## Refactoring inheritance structure of Horace data classes
+
 This mainly involves rewriting the current object-oriented code to be better standards conforming. 
 In particular the refactored classes will have a clearer inheritance structure which follows syntax introduced by Matlab since Horace was originally written.
 
