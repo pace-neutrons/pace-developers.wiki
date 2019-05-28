@@ -1,3 +1,7 @@
+Go back: [[Horace framework redesign ideas]]
+
+---
+
 ## A brief overview of Horace and Herbert
 
 A scientific overview of Horace is given in the [Horace paper](https://www.sciencedirect.com/science/article/pii/S016890021630777X#s0015).
@@ -26,3 +30,7 @@ There are also methods, such as [`gen_sqw`](https://github.com/pace-neutrons/Hor
 - An interface, [`disp2sqw`](https://github.com/pace-neutrons/Horace/blob/master/disp2sqw.m) for external codes to be used to evaluate a model on the coordinates of the data.
 This is used by the [SpinW](https://github.com/SpinW/spinw/blob/master/swfiles/%40spinw/horace_sqw.m) interface.
 A wrapper also allows this to be used by `multifit` / `TobyFit` as in this [SpinW example](http://spinw.org/SpinWAndHorace/#/fe_fit4)
+
+---
+
+Go back: [[Horace framework redesign ideas]]
