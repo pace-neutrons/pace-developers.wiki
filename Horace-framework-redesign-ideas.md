@@ -6,4 +6,4 @@
 
 - [[AB's proposal for refactoring sqw and dnd objects]]
 
-- [[New projection class]]
+- [[AB's proposal for a new projection class]]
