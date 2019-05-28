@@ -1,3 +1,5 @@
+[[Horace framework redesign ideas]]
+
 # Refactoring the Framework
 
 AB also presented a proposal to rewrite (refactor) parts of the core Matlab Horace code:
