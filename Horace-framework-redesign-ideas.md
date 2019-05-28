@@ -4,6 +4,6 @@
 
 - [[AB's prototype distributed computing implementation]]
 
-- [[AB's proposal for refactoring sqw and dnd objects]]
+- [[AB's proposal for refactoring the loading of sqw and dnd objects]]
 
-- [[AB's proposal for a new projection class]]
+- [[AB's proposal for refactoring the sqw and dnd classes]]
