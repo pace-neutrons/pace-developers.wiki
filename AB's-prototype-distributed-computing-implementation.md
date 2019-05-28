@@ -1,5 +1,7 @@
 Go back: [[Horace framework redesign ideas]]
 
+---
+
 # Matlab based distributed implementation
 
 AB has written several documents which are in the `Horace` and `Herbert` trees regarding a proposed architecture for implementing parallelisation of `Horace`/`Herbert` on a distributed computing system:
@@ -21,3 +23,7 @@ An even briefer summary:
     - Or a file-based fallback.
   - A C++ (mex) backend which wraps an MPI library without needing the parallel computing toolkit is planned. This mex interface will run a compiled Matlab instance on the child nodes to do the actual processing.
 - In all cases the design assumes that Horace is running on a system with a shared filesystem (that is, all nodes should have read/write access to the same location, including access to data/`sqw` files as well as temporary files).
+
+---
+
+Go back: [[Horace framework redesign ideas]]
