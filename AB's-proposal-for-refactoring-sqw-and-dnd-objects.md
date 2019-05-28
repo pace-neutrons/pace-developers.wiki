@@ -1,4 +1,4 @@
-[[Horace framework redesign ideas]]
+Go back: [[Horace framework redesign ideas]]
 
 # Refactoring the Framework
 
