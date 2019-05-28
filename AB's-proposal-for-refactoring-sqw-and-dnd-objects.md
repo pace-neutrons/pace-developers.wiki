@@ -1,5 +1,7 @@
 Go back: [[Horace framework redesign ideas]]
 
+---
+
 # Refactoring the Framework
 
 AB also presented a proposal to rewrite (refactor) parts of the core Matlab Horace code:
@@ -55,3 +57,6 @@ It is planned that `iSQW.load` could also create a file-backed `sqw` object if t
 This means that it would not load the pixel information (only the headers and pre-calculated binned ["image"] data).
 Implementation details is not clear, but it might be a new derived class, e.g. `file_sqw`
 
+---
+
+Go back: [[Horace framework redesign ideas]]
