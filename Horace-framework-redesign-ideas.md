@@ -3,7 +3,6 @@
 ## Overview of Horace and Herbert
 
 - A scientific overview of Horace is given in the [Horace paper](https://www.sciencedirect.com/science/article/pii/S016890021630777X#s0015).
-"Horace" as described in the paper is actually split into to code-bases: `Horace` and `Herbert`. 
 
 - [[Brief overview of data classes and functionalities of Horace and Herbert]]
 
