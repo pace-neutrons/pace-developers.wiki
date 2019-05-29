@@ -11,7 +11,7 @@ AB also presented a proposal to rewrite (refactor) parts of the core Matlab Hora
 
 This section will deal with a new proposed `iSQW` class to help with file handling.
 
-The [[AB's proposal for refactoring the sqw and dnd classes]] section deals with his ideas for `sqw`.
+[Another](https://github.com/pace-neutrons/pace-developers/wiki/AB%27s-proposal-for-refactoring-the-sqw-and-dnd-classes) section deals with his ideas for `sqw`.
 
 ## Refactoring inheritance structure of Horace data classes
 
