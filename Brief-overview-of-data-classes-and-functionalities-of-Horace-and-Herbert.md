@@ -4,7 +4,8 @@ Go back: [[Horace framework redesign ideas]]
 
 ## A brief overview of Horace and Herbert
 
-A scientific overview of Horace is given in the [Horace paper](https://www.sciencedirect.com/science/article/pii/S016890021630777X#s0015). "Horace" as described in the paper is actually split into to code-bases: `Horace` and `Herbert`.
+A scientific overview of Horace is given in the [Horace paper](https://www.sciencedirect.com/science/article/pii/S016890021630777X#s0015). 
+"Horace" as described in the paper is actually split into to code-bases: `Horace` and `Herbert`.
 
 This is partly a legacy issue, as `Herbert` descended from the older libraries [`libisis`](http://www.libisis.org/Main_Page) and `mgenie`.
 
