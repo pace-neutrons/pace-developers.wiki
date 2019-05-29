@@ -19,7 +19,7 @@ Importantly, Horace data objects such as `dnd` and `sqw` are converted into `IX_
 - Herbert contains the MultiFit class [`mfclass`](https://github.com/pace-neutrons/Herbert/tree/master/applications/multifit) which is used for fitting and modelling data.
 - Herbert contains the prototype distributed computing framework implementation [`MPIFramework`](https://github.com/pace-neutrons/Herbert/tree/master/classes/MPIFramework)
 - [(Older) file loaders](https://github.com/pace-neutrons/Herbert/tree/master/classes/data_loaders) for several different formats.
-The new `hdf` reader/writer is mostly implemented in Horace.
+The new `hdf` reader/writer is mostly implemented in the `Horace` code-base.
 
 `Horace` contains:
 
