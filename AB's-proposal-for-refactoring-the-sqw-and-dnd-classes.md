@@ -15,10 +15,10 @@ This section will deal proposed changes to the `sqw` and `dnd` classes.
 
 ## New `dnd` and `sqw` class
 
-In the section [[AB's proposal for refactoring file operations]], the proposal was to have a base `iSQW` class from which both `sqw` and `dnd` classes will be derived. 
-`iSQW` will have concrete `load` and `save` methods both other methods, including binary and unary operations will be virtual and be implemented in the `sqw` and `dnd` subclasses.
+In the [other section](https://github.com/pace-neutrons/pace-developers/wiki/AB%27s-proposal-for-refactoring-file-operations), the proposal was to have a base `iSQW` class from which both `sqw` and `dnd` classes will be derived. 
+`iSQW` will have concrete `load` and `save` methods but other methods, including binary and unary operations will be virtual and be implemented in the `sqw` and `dnd` subclasses.
 
-As currently, `dnd` will contain only binned data, whilst `sqw` will contain both binned data as well as the original pixel data (counts per energy per detector element).
+As currently, `dnd` will contain only binned data, whilst `sqw` will contain **both** binned data as well as the original pixel data (counts per energy per detector element).
 
 Since `sqw` will also have binned data, to have better code reuse, AB proposes that each `sqw` object includes an instance of `dnd` as one of its data member.
 As such, methods such as `plot` which never require pixel information will be a reference to the equivalent `dnd` call.
