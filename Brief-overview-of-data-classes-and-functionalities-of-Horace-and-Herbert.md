@@ -18,12 +18,13 @@ This is used by all Horace and Herbert data classes (e.g. `dnd`, `sqw`, `IX_data
 Importantly, Horace data objects such as `dnd` and `sqw` are converted into `IX_dataset_nd` just before plotting.
 - Herbert contains the MultiFit class [`mfclass`](https://github.com/pace-neutrons/Herbert/tree/master/applications/multifit) which is used for fitting and modelling data.
 - Herbert contains the prototype distributed computing framework implementation [`MPIFramework`](https://github.com/pace-neutrons/Herbert/tree/master/classes/MPIFramework)
-- [(Older) file loaders](https://github.com/pace-neutrons/Herbert/tree/master/classes/data_loaders) for several different formats.
-The new `hdf` reader/writer is mostly implemented in the `Horace` code-base.
+- [The file loaders](https://github.com/pace-neutrons/Herbert/tree/master/classes/data_loaders) for several data formats, related to physical instruments. It also allows saving the data in some (e.g. NXSPE) instrument related formats.
+
 
 `Horace` contains:
 
 - The [`sqw`](https://github.com/pace-neutrons/Horace/tree/master/sqw) object which is the main data structure of the project.
+- Range of classes responsible for saving/loading sqw objects into memory also providing fast and efficient access to the data, which do not fit the memory. 
 There are also methods, such as [`gen_sqw`](https://github.com/pace-neutrons/Horace/blob/master/algorithms/gen_sqw.m), to create an `sqw` object or file from multiple inelastic neutron scattering measurements, and [`cut_sqw`](https://github.com/pace-neutrons/Horace/blob/master/cut_sqw.m) to transform the data for plotting and fitting.
 - The [`dnd`](https://github.com/pace-neutrons/Horace/tree/master/%40d3d) objects which are similar to `sqw` but do not have pixel (individual detector-energy counts from individual data runs) information, but just the rebinned data on a specified grid.
 - Functions for resolution convolution using [`TobyFit`](https://github.com/pace-neutrons/Horace/tree/master/Tobyfit/Tobyfit).
