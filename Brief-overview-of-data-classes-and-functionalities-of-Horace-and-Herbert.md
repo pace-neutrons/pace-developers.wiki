@@ -24,7 +24,7 @@ Importantly, Horace data objects such as `dnd` and `sqw` are converted into `IX_
 `Horace` contains:
 
 - The [`sqw`](https://github.com/pace-neutrons/Horace/tree/master/sqw) object which is the main data structure of the project.
-- Range of classes responsible for saving/loading sqw objects into memory also providing fast and efficient access to the data, which do not fit the memory. 
+- [Range of classes](https://github.com/pace-neutrons/Horace/tree/master/sqw/file_io) responsible for saving/loading sqw objects into memory also providing fast and efficient access to the data, which do not fit the memory. 
 There are also methods, such as [`gen_sqw`](https://github.com/pace-neutrons/Horace/blob/master/algorithms/gen_sqw.m), to create an `sqw` object or file from multiple inelastic neutron scattering measurements, and [`cut_sqw`](https://github.com/pace-neutrons/Horace/blob/master/cut_sqw.m) to transform the data for plotting and fitting.
 - The [`dnd`](https://github.com/pace-neutrons/Horace/tree/master/%40d3d) objects which are similar to `sqw` but do not have pixel (individual detector-energy counts from individual data runs) information, but just the rebinned data on a specified grid.
 - Functions for resolution convolution using [`TobyFit`](https://github.com/pace-neutrons/Horace/tree/master/Tobyfit/Tobyfit).
