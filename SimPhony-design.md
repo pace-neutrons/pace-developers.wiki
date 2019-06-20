@@ -83,6 +83,9 @@ Units are handled by the Pint package (https://pint.readthedocs.io/en/0.9/). Thi
 
 Each `Data` object has 2 functions `convert_e_units` and `convert_l_units` which will convert all applicable attributes of the object to the relevant energy or length units. By default energy units are in meV, so to convert to 1/cm you do `data.convert_e_units('1/cm')`, now all the freqs, ebins etc. attributes will be in 1/cm
 
+## Tests
+Unit tests are done using Python's unittest and set up to run on the Software Engineering Group's CI service ([Anvil](https://anvil.softeng-support.ac.uk/)) with both Python 2 and 3. However there are no integration tests or tests for the dispersion/dos.py scripts
+
 ## Future direction
 ### General development questions/direction
 - Where should docs be kept? Github Wiki, readthedocs? Somewhere else?
