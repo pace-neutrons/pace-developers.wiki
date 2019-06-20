@@ -26,6 +26,7 @@ Currently, the readers for all CASTEP data (.phonon, .bands, .castep_bin) are in
 
 All functions that calculate something are class functions of one of the above objects. e.g. to calculate the structure factor:
 ```
+import numpy as np
 from simphony.data.phonon import PhononData
 
 seedname = 'graphite'
@@ -40,9 +41,13 @@ ebins = np.arange(0, 100, 1.0)
 pdata.calculate_sqw_map(scattering_lengths, ebins, T=100)
 ```
 The calculation functions always return the result. Some calculations also store the result in the object for use by other functions, see [docs](https://simphony-neutrons.readthedocs.io/en/5_refactor_classes/simphony.data.phonon.html#simphony.data.phonon.PhononData.calculate_sqw_map).
+### Debye-Waller Factor
+This is calculated if `calculate_structure_factor` or `calculate_sqw_map` is called with the `dw_arg` keyword argument. If it's a PhononData object, this can be a seedname of a .phonon file with a grid of points over which to calculate the DW factor. If an InterpolationData object, it can also be a length 3 list (e.g. [3,3,3]) specifying a Monkhorst-Pack grid over which to calculate the DW factor. 
+
 ### Phonon Interpolation
 Interpolating phonons with an InterpolationData object is very simple, and options are set with keyword arguments (see [docs](https://simphony-neutrons.readthedocs.io/en/5_refactor_classes/simphony.data.interpolation.html#simphony.data.interpolation.InterpolationData.calculate_fine_phonons))
 ```
+import numpy as np
 from simphony.data.interpolation import InterpolationData
 
 idata = InterpolationData('quartz')
@@ -53,3 +58,41 @@ idata.calculate_fine_phonons(qpts, asr='reciprocal', dipole=True)
 `calculate_fine_phonons` returns the eigenvalues and eigenvectors, and sets them as InterpolationData attributes. Currently  we don't have any functions to automatically generate a q-point list for the user. It's fairly simple to do with Numpy but maybe we should write some helper functions.
 
 `InterpolationData` has quite a few functions and attributes to help with the interpolation, these are hidden from the user by prefixing an underscore e.g. `_calculate_supercell_images`, `_calculate_phases`. These don't show up when using `help(InterpolationData)`, but aren't truly private as they can still be seen by `dir()` by a determined user.
+
+## Plotting
+All plotting functions are in simphony/plot, and return a figure object. This object can be manipulated to customise the figure and displayed ([docs](https://simphony-neutrons.readthedocs.io/en/5_refactor_classes/simphony.plot.dispersion.html#module-simphony.plot.dispersion))
+
+```
+from simphony.data.phonon import PhononData
+from simphony.plot.dispersion import plot_dispersion
+
+pdata = PhononData('graphite')
+fig = plot_dispersion(pdata)
+fig.show()
+```
+Currently the plotting functions are in their own module, rather than being class functions. I haven't decided if this is the best thing to do yet. There are also some functions in plot that probably should be made hidden.
+
+## dispersion.py/dos.py scripts
+These were originally developed to replicate the functionality of CASTEP's dispersion/dos.pl scripts, which read a .phonon/bands file and plot either a dispersion or DOS. They currently can't interpolate phonons, but this might be something that's useful, particularly for DOS. We need to decide what to do about these...
+
+## Utility functions
+There are various utility functions in simphony/util.py e.g. calculating reciprocal lattice, determining if a point is equivalent to a gamma point. These functions can all be seen by the user, some might be useful to the user but it might be better to hide the others.
+
+## Units
+Units are handled by the Pint package (https://pint.readthedocs.io/en/0.9/). This turns every scalar or array with units into a 'Quantity' and is compatible with Numpy. This makes it easy to keep track of and convert units.
+
+Each `Data` object has 2 functions `convert_e_units` and `convert_l_units` which will convert all applicable attributes of the object to the relevant energy or length units. By default energy units are in meV, so to convert to 1/cm you do `data.convert_e_units('1/cm')`, now all the freqs, ebins etc. attributes will be in 1/cm
+
+## Future direction
+### General development questions/direction
+- Where should docs be kept? Github Wiki, readthedocs? Somewhere else?
+- How are we approaching versioning/releases?
+- Should plot functions be class functions?
+- What to do about dispersion/dos.py scripts?
+
+### New features/TODO?
+- Matlab wrappers for SimPhony
+- Add S(Q,Q) plotting
+- Add symmetrisation of dynamical matrix
+- Add helper functions for creating q-point paths
+- Add references/formulas to docs
