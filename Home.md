@@ -7,3 +7,5 @@ Welcome to the pace-developers wiki!
 
 ### SimPhony
 [SimPhony Design](SimPhony-design)
+
+[SimPhony Benchmarking](SimPhony-Benchmarking)
