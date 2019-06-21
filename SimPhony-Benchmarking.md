@@ -4,9 +4,9 @@ The main repository for storing benchmarking results is [here](https://bitbucket
 
 ## Ab2tds
 ### Preprocessing steps
-Ab2tds has a few different steps to the calculation (BZ zone reconstruction, DW factor) and each needs specific parameters to match the SimPhony calculation:
+Ab2tds has a few different steps to the calculation (BZ zone reconstruction, DW factor) and each needs specific parameters to match the SimPhony calculation. Each step outputs an .md5 file that must be used as input for the next step:
 
-**BZ Reconstruction**  
+**BZ Reconstruction**
 An example of this input can be found in `lzo/ab2tds/symmetry_input` in the repo (docs [here](http://ftp.esrf.fr/scisoft/AB2TDS/zone_reconstruction.html)). Required params:
 * `APPLYTIMEREVERSAL = 0` Not sure whether this has an effect on the result
 * `CALCULATECOMPLEMENT = 0` Don't know what this does
@@ -20,12 +20,13 @@ An example of this input can be found in `lzo/ab2tds/dw_input` in the repo (docs
 **Fourier Interpolation of Dynamical Matrix**  
 An example of this input can be found in `lzo/ab2tds/fourier_input` in the repo (docs [here](http://ftp.esrf.fr/scisoft/AB2TDS/dynamicalFT.html)). This step might not be required if you're not using interpolation - need to test this. Required params:
 * `APPLYTIMEREVERSAL = 0` Not sure whether this has an effect on the result
-* `Nfour_interp = 4` This mostly depends on whether you're using Ab2tds to calculate structure factors with or without interpolation. If with interpolation I've found Nfour_interp = 4 on a CASTEP grid with phonon_fine_kpoint_mp_spacing = 0.005 works well for LZO 
+* `Nfour_interp = 4` This mostly depends on whether you're using Ab2tds to calculate structure factors with or without interpolation. If with interpolation I've found Nfour_interp = 4 on a CASTEP grid with phonon_fine_kpoint_mp_spacing = 0.005 works well for LZO. For insulators such as Quartz which have a longer range force constants matrix, I haven't yet found an mp_spacing/Nfour_interp combination that gives very accurate results
 
 ### S(Q,w) map calculation
 **Without Interpolation**  
-This is run with the make_TDS_DispersionIntensityCurvesClone command. An example input parameter file 
- is at `lzo/ab2tds/fourier_input/011_scan/intensity_map_input.py`. This input file needs to match the specific cut you are simulating (docs [here](http://ftp.esrf.fr/scisoft/AB2TDS/DispersionIntensityCurvesClone.html)). Required params:
+This requires a .phonon file for the q-points you want to plot, a q-point grid file that has had the above preprocessing steps to be turned into an .md5 file and an input parameter file. Run with:  
+`make_TDS_DispersionIntensityCurvesClone qpt_cut.phonon input_param_file qpt_grid.md5`   
+An example input parameter file is at `lzo/ab2tds/fourier_input/011_scan/intensity_map_input.py`. This input file needs to match the specific cut you are simulating (docs [here](http://ftp.esrf.fr/scisoft/AB2TDS/DispersionIntensityCurvesClone.html)). Required params:
 * `APPLYTIMEREVERSAL=0` Not sure whether this has an effect on the result
 * `Temperature=100`
 * `resolutionfile='resolution.txt'` A file with 2 columns; the energy in cm-1 and the value of the resolution function. 
@@ -62,7 +63,7 @@ This is run with the make_TDS_DispersionIntensityCurvesClone command. An example
   kinstokes = 1.0
   kinantistk= 1.0
   ```
-  so this parameter doesn't matter
+  so this parameter actually doesn't matter
 * `branchWeight=np.ones(3*n_ions).tolist()` We want all phonon branches to be weighted the same, so use Numpy to make an 
   array of ones the same length as the number of branches
 * `EigScal=0` Must be set to 0 (or, actually, any number except 1 or 2) for a neutron calculation
@@ -74,5 +75,24 @@ This is run with the make_TDS_DispersionIntensityCurvesClone command. An example
 * `redEnds=[[0.0, 10.0, 4.0]]` - same as redStarts but for the last q-point in the .phonon file
 * `Nqlines=[501]` - this is the number of q-points in the .phonon file. Again this is supposed to be the number of q- 
   points in each section that you want to plot, but I'm only plotting one section. That's why this value is a list rather 
-  than just an integer.
+  than just an integer.  
 
+**With Interpolation**  
+This requires a q-point grid file that has had the above preprocessing steps to be turned into an .md5 file, and an input parameter file. Run with:  
+`make_TDS_DispersionIntensityCurves qpt_grid.md5 input_param_file`   
+An example input parameter file is at `lzo/ab2tds/fourier_input/011_scan/intensity_map_interpolation_input.py`. This input file needs to match the specific cut you are simulating (docs [here](http://ftp.esrf.fr/scisoft/AB2TDS/DispersionIntensityCurves.html)). I will only list the params that are different to the S(q,w) without interpolation calculation:
+* `Nfour_interp=4` Set this to whatever was set in the 'Fourier interpolation of the dynamical matrix' preprocessing step
+* `tth_max=45` This parameter isn't mentioned in the documentation but in the code is documented as 'When searching for 
+  maximum contrast angles, the maximum 2theta angle achievable on the beamline'. This is used to calculate contrast in the 
+  displayed image (_I think_) so shouldn't have any effect on the output, set to the default of 45.
+* `Nqlines=[500]` - redStarts and redEnds can be set to the same as S(Q,w) without interpolation, but in this case Nqlines must actually be set as **number of q-points - 1**
+
+### Ab2tds Output Files
+Ab2tds has many output files, examples can be seen in the benchmarking repository at `lzo/ab2tds/011_scan/outputs/`. The most useful ones are:
+* `res.dat` Contains the S(Q,w) map with resolution, each row is an energy bin and each column is a q-point
+* `alongthelineF.dat` Contains the raw (non energy-binned) structure factors for each branch and q-point. Each row is a q-point and each column is a branch
+
+### Comparing SimPhony and Ab2tds
+There are some ~terrible~ scripts for comparing Ab2tds and SimPhony output in the benchmarking repository. They are in the `lzo/ab2tds` directory
+* `check_ab2tds_data.py` This compares the energy binned output from res.dat with the output from SimPhony's calculate_structure_factor function. The Ab2tds data shows zig-zag artefacts due to the resolution function (I haven't figured out how to prevent this yet) so this probably isn't the best comparison
+* `check_ab2tds_sf.py` This compares the raw structure factors from alongthelineF.dat with the output from SimPhony's calculate_structure factor function. This script also checks the frequencies of each branch for degeneracies and compares the **summed** structure factor for these degenerate branches to account for the fact that the degenerate eigenvectors will be arbitrarily mixed. This prints out the minimum, maximum and mean percentage different between the structure factor calculations for SimPhony's PhononData, SimPhony's InterpolationData, Ab2tds without interpolation, and Ab2tds with interpolation. It also plots the structure factors for those cases at a few arbitrary q-points so the difference can be seen visually.
