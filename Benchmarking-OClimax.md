@@ -29,7 +29,7 @@ For single crystal calculations, OClimax is run using `oclimax run La2Zr2O7-grid
 * `ERES = -1` Energy resolution. Set to -1 as we don't want to apply a resolution function
 
 **Q Parameters**  
-The Q binning is calculated with **Q-axis = dot_product (Q_dir, Q_proj)/dot_product(Q_dir, Q_dir)**. `Q_dir` is defined in the Single Crystal Parameters section, and `Q_proj` is the list of q-points in the .phonon file. This can be used to define the Q-axis such that there is exactly 1 q-point in each bin, for comparison purposes. The following parameters define the Q-axis:
+The Q binning is calculated with **Q-axis = dot_product (Q_vec, Q_proj)/dot_product(Q_vec, Q_vec)**. `Q_vec` is defined in the Single Crystal Parameters section, and `Q_proj` is the list of q-points in the .phonon file. This can be used to define the Q-axis such that there is exactly 1 q-point in each bin, for comparison purposes. The following parameters define the Q-axis:
 * `MINQ = 0.00` the left Q-bin edge
 * `MAXQ = 10.01` the maximum Q-bin value
 * `dQ = 0.02` the q-bin size
@@ -48,37 +48,69 @@ The parameters in this section are used to calculate the instrumental resolution
 * `dL3 = 3.50`
 
 **Single crystal parameters**  
-These are the parameters which are used to calculate Q_dir in the equation in the Q parameters section. We have **Q_dir = HKL + 
+These are the parameters which are used to determine the Q-axis. For more information see `Defining the Q-axis` section
+* `HKL = -1.0 9.0 3.0` the offset of the q-points from the origin
+* `Q_vec = 0 -1 -1` the direction the q-points are changing in (cut direction)  
+The rest of the parameters are for S(Q,Q) maps, and define the Q-axis in the y direction  
+* `Q_vec_y = 1 0 0`
+* `MINQ_y = 1.00`
+* `MAXQ_y = 2.00`
+* `dQ_y = 0.02`
+
+**Wing parameters**
+These parameters are for phonon wing calculations (applicable to powders?) so we want to turn off these
+* `WING = 0` set to 0 to turn off
+* `A_ISO = 0.0350`
+* `W_WIDTH = 150.0`
 
 
 ## Other notes on running OClimax
 ### .params file
-### Defining the Q-axis
-Reminder: **Q-axis = dot_product (Q_dir, Q_proj)/dot_product(Q_dir, Q_dir)**  
-This describes more in detail how to set the Q values so that there is one q-point in each bin. If, for example you have a set of q-points like:
-```
--1.00  9.00  3.00
--1.00  8.95  2.95
--1.00  8.90  2.90
--1.00  8.85  2.85
-...
--1.00 -0.95 -6.95
--1.00 -1.00 -7.00
-```
-First we have to find the offset (or origin), which is usually the first q-point. In this case we have `HKL= -1.0 9.0 3.0`. Now the origin has been recorded in the `HKL` parameter we can transform all the q-points:
-```
--1.00  9.00  3.00
--1.00  8.95  2.95
--1.00  8.90  2.90
--1.00  8.85  2.85
-...
--1.00 -0.95 -6.95
--1.00 -1.00 -7.00
-```
+Keep a copy of the .params file somewhere else, as OClimax rewrites and outputs this file on each run, so could overwrite any helpful comments you make in the file. Also, although OClimax seems to be able to read in any precision for its parameters, it only seems to write out to 2 decimal places, so could reduce the precision of your .params file when it overwrites it! Watch out for this.
 
-The difference between one q-point and the next is `0.0 -0.05 -0.05`, so we have `Q_vec=0 -1 -1` as this is the direction the q-points are changing in. Our bin size should then be 0.05 so we have `dQ=0.05`. To determine our Q-axis minimum we have to apply the above formula to our first q-point:
-`Q-axis = dot_product ((0, -1, -1), ())/dot_product(Q_dir, Q_dir)`
+### Defining the Q-axis
+Reminder: **Q-axis = dot_product (Q_vec, Q_proj)/dot_product(Q_vec, Q_vec)**  
+This describes more in detail how to set the Q values so that there is one q-point in each bin. If, for example there is a set of q-points like:
+```
+-1.00  9.00  3.00
+-1.00  8.95  2.95
+-1.00  8.90  2.90
+-1.00  8.85  2.85
+...
+-1.00 -0.95 -6.95
+-1.00 -1.00 -7.00
+```
+First the offset (or origin) has to be found, which is usually the first q-point. In this case we have `HKL= -1.0 9.0 3.0`. Now the origin has been recorded in `HKL` the q-points can be written as an offset from the origin:
+```
+ 0.00  0.00  0.00
+ 0.00 -0.05 -0.05
+ 0.00 -0.10 -0.10
+ 0.00 -0.15 -0.15
+...
+ 0.00  -9.95  -9.95
+ 0.00 -10.00 -10.00
+```
+The difference between one q-point and the next is `0.0 -0.05 -0.05`, so `Q_vec=0 -1 -1` as this is the direction the q-points are changing in. To determine the Q-axis the above formula needs to be applied to the first q-point:  
+`Q-axis = dot_product ((0, -1, -1), (0, 0, 0))/dot_product((0, -1, -1), (0, -1, -1)) = 0/2`  
+Then to the next q-point:  
+`Q-axis = dot_product ((0, -1, -1), (0, -0.05, -0.05))/dot_product((0, -1, -1), (0, -1, -1)) = 0.1/2 = 0.05` etc.  
+So the Q-axis would look like:
+```
+0
+0.05
+0.10
+0.15
+0.20
+...
+9.95
+10.00
+```
+So the bin minimum is `MINQ=0.00`, the bin size is `dQ=0.05` and the bin maximum is `MINQ=10.01`. It's best to add on < 1 bin width to the maximum value, so the last q-point doesn't get cut off
+
 ### Debye-Waller factor calculation
+
+Originally OClimax used a version of the DW factor suitable for powders, as it only made a small difference (%1) to the result but was much faster. However, OClimax now does the full DW calculation for single crystals. (I'm not sure yet if this is the anisotropic 3x3 DW factor or the isotropic DW_xx, DW_yy, DW_zz version)
+
 
 # OClimax output
 
