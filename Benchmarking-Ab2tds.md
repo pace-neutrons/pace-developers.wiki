@@ -90,7 +90,24 @@ Ab2tds has many output files, examples can be seen in the benchmarking repositor
 * `res.dat` Contains the S(Q,w) map with resolution, each row is an energy bin and each column is a q-point
 * `alongthelineF.dat` Contains the raw (non energy-binned) structure factors for each branch and q-point. Each row is a q-point and each column is a branch
 
+
 # Comparing SimPhony and Ab2tds
+
+## Visual comparison
+The following shows an example output from both Ab2tds and SimPhony for an LZO cut at T=100K:  
+
+|Ab2tds|SimPhony|
+|------|--------|
+|![](images/simphony-benchmarking/ab2tds_011_cut_T100.png)|![](images/simphony-benchmarking/ab2tds_011_cut_T100.png)|
+
+These look fairly similar, but if you inspect the intensities more closely at a particular q-point (especially gamma points), the intensities are actually not that similar and there are zig-zag artefacts, which most likely results from the resolution convolution. This can be seen in the following figure:
+
+![](images/simphony-benchmarking/ab2tds_intensities_gamma.png)
+
+To account for this, the raw structure factors in `alongthelineF.dat` can be looked at instead. They have very good agreement, except the Ab2tds interpolation at the gamma points:
+
+![](images/simphony-benchmarking/ab2tds_sf.png) ![](images/simphony-benchmarking/ab2tds_sf_gamma.png)
+
 ## Numeric comparison
 There are some ~terrible~ scripts for comparing Ab2tds and SimPhony output in the benchmarking repository. The ones for LZO can be found in the `lzo/ab2tds` directory
 * `check_ab2tds_data.py` This compares the energy binned output from res.dat with the output from SimPhony's calculate_sqw_map function for one of the cuts in the directory (e.g. for LZO 011_scan or 0-1-1_scan). The Ab2tds data shows zig-zag artefacts due to the resolution function (I haven't figured out how to prevent this yet) so this probably isn't the best comparison
