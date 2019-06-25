@@ -117,6 +117,19 @@ OClimax outputs its result in a .csv file, an example can be seen in `lzo/oclima
 There is also a Python script pclimax.py which can be used to visualise the .csv data. This can be downloaded from the same page as OClimax [here](https://sites.google.com/site/ornliceman/download)
 
 # Comparing SimPhony and OClimax
+## Visual comparison
+The following shows an example output from both OClimax and SimPhony for an LZO cut at T=100K with no resolution function:  
+
+|OClimax|SimPhony|
+|------|--------|
+|![](images/simphony-benchmarking/oclimax_100K.png)|![](images/simphony-benchmarking/simphony_011_cut_T100_nores.png)|
+
+By eye, the agreement looks very good, and the match is still good if we examine the intensities more closely at certain q-points
+
+![](images/simphony-benchmarking/oclimax_intensities) ![](images/simphony-benchmarking/oclimax_intensities_gamma.png)
+
+At the gamma points, some of the peaks are slightly higher for OClimax than SimPhony, which isn't apparent at non-gamma points. I'm currently not sure of the reason for this.
+
 ## Numeric comparison
 There is a script for comparing OClimax and SimPhony output in the benchmarking repository. The one for LZO is `lzo/oclimax/read_oclimax.py`. It compares the data from the .csv file to the output from SimPhony's calculate_sqw_map function. This prints out the minimum, maximum and mean percentage different between the S(Q,w) map calculations for SimPhony's PhononData, SimPhony's InterpolationData and OClimax. It also plots the structure factors for those cases at a few arbitrary q-points so the difference can be seen visually. The agreement is generally good (less that %1) for LZO, but there are some discrepancies of the order of a few % at some q-points. Maybe due to the Debye-Waller factor calculation?
 
