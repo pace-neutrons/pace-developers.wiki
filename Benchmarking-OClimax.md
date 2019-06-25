@@ -126,7 +126,9 @@ The following shows an example output from both OClimax and SimPhony for an LZO 
 
 By eye, the agreement looks very good, and the match is still good if we examine the intensities more closely at certain q-points
 
-![](images/simphony-benchmarking/oclimax_intensities) ![](images/simphony-benchmarking/oclimax_intensities_gamma.png)
+![](images/simphony-benchmarking/oclimax_intensities)
+
+![](images/simphony-benchmarking/oclimax_intensities_gamma.png)
 
 At the gamma points, some of the peaks are slightly higher for OClimax than SimPhony, which isn't apparent at non-gamma points. I'm currently not sure of the reason for this.
 
