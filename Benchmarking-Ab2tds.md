@@ -98,7 +98,7 @@ The following shows an example output from both Ab2tds and SimPhony for an LZO c
 
 |Ab2tds|SimPhony|
 |------|--------|
-|![](images/simphony-benchmarking/ab2tds_011_cut_T100.png)|![](images/simphony-benchmarking/ab2tds_011_cut_T100.png)|
+|![](images/simphony-benchmarking/ab2tds_011_cut_T100.png)|![](images/simphony-benchmarking/simphony_011_cut_T100.png)|
 
 These look fairly similar, but if you inspect the intensities more closely at a particular q-point (especially gamma points), the intensities are actually not that similar and there are zig-zag artefacts, which most likely results from the resolution convolution. This can be seen in the following figure:
 
