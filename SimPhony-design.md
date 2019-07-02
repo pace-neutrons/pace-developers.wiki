@@ -8,7 +8,7 @@ All SimPhony objects are based on a main `Data` superclass, which contains any f
 
 `PhononData` - This is based on the Data class and contains vibrational data, read from a .phonon file. It has class methods to calculate the structure factor, S(Q,w) map and reorder frequency bands.
 
-`InterpolationData` - This is a subclass of the InterpolationData class and contains the force constants matrix and any other required information from the .castep_bin file. It can calculate eigenvalues and eigenvectors at arbitrary q-points from the force constants matrix, and can use methods inherited from PhononData to then calculate the structure factor etc.
+`InterpolationData` - This is a subclass of the PhononData class and contains the force constants matrix and any other required information from the .castep_bin file. It can calculate eigenvalues and eigenvectors at arbitrary q-points from the force constants matrix, and can use methods inherited from PhononData to then calculate the structure factor etc.
 
 ## Reading Data
 
@@ -86,6 +86,11 @@ Each `Data` object has 2 functions `convert_e_units` and `convert_l_units` which
 ## Tests
 Unit tests are done using Python's unittest and set up to run on the Software Engineering Group's CI service ([Anvil](https://anvil.softeng-support.ac.uk/)) with both Python 2 and 3. However there are no integration tests or tests for the dispersion/dos.py scripts
 
+## Parallelisation strategy
+No parallelism is implemented currently, but it is proposed that at the moment shared memory parallelism would be sufficient for SimPhony, as anyone running SimPhony standalone would probably only want to do so for tens/hundreds of thousands of q-points and would probably run this on a single machine.
+
+Computation of full S(Q,w) objects at millions/billions of q-points would be done through Horace which will handle distributed memory parallelism and would run an instance of SimPhony on each node.
+
 ## Future direction
 ### General development questions/direction
 - Where should docs be kept? Github Wiki, readthedocs? Somewhere else?
@@ -94,6 +99,7 @@ Unit tests are done using Python's unittest and set up to run on the Software En
 - What to do about dispersion/dos.py scripts?
 
 ### New features/TODO?
+- Investigate  parallelism
 - Matlab wrappers for SimPhony
 - Add S(Q,Q) plotting
 - Add symmetrisation of dynamical matrix
