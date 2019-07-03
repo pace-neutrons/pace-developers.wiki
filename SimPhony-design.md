@@ -91,6 +91,9 @@ No parallelism is implemented currently, but it is proposed that at the moment s
 
 Computation of full S(Q,w) objects at millions/billions of q-points would be done through Horace which will handle distributed memory parallelism and would run an instance of SimPhony on each node.
 
+## Use of symmetry
+Currently SimPhony is dumb and makes no use of symmetry, it calculates for each q-point independently. We have to consider where this would fit in the code and how this could work with other codes (e.g. Greg's code)
+
 ## Future direction
 ### General development questions/direction
 - Where should docs be kept? Github Wiki, readthedocs? Somewhere else?
@@ -100,6 +103,7 @@ Computation of full S(Q,w) objects at millions/billions of q-points would be don
 
 ### New features/TODO?
 - Investigate  parallelism
+- Investigate use of symmetry
 - Matlab wrappers for SimPhony
 - Add S(Q,Q) plotting
 - Add symmetrisation of dynamical matrix
