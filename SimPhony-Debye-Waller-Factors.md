@@ -6,7 +6,7 @@ To calculate the structure factor SimPhony uses the following:
 
 In more detail, the Debye-Waller factor is (working in atomic units so hbars have been dropped):  
 
-<p><img align="center" src="http://chart.apis.google.com/chart?cht=tx&chl=e^{{\sum_{\alpha\beta}}{\frac{{W_{\alpha\beta}^{\kappa}}Q_{\alpha}Q_{\beta}}{2}}}"></p>
+<p><img align="center" src="http://chart.apis.google.com/chart?cht=tx&chl=e^{-{\sum_{\alpha\beta}}{\frac{{W_{\alpha\beta}^{\kappa}}Q_{\alpha}Q_{\beta}}{2}}}"></p>
 
 
 <p><img align="center" src="http://chart.apis.google.com/chart?cht=tx&chl=W_{\alpha\beta}^{\kappa}=\frac{1}{2N_qM_{\kappa}}{\sum_{BZ}\frac{e_{\alpha}(q,\nu,\kappa)e_{\beta}^{*}(q,\nu,\kappa)}{\omega(q,{\nu})}coth(\frac{\omega(q,{\nu})}{2k_BT})"></p>
