@@ -12,7 +12,7 @@ All Euphonic objects are based on a main `Data` superclass, which contains any f
 
 ## Reading Data
 
-The relevant file is read automatically when a Data object is created with a seedname argument, and optionally model and path keyword arguments. Any data read is stored as object attributes (see [docs](https://euphonic-neutrons.readthedocs.io/en/5_refactor_classes/euphonic.data.interpolation.html#module-euphonic.data.interpolation))
+The relevant file is read automatically when a Data object is created with a seedname argument, and optionally model and path keyword arguments. Any data read is stored as object attributes (see [docs](https://euphonic.readthedocs.io/en/5_refactor_classes/euphonic.data.interpolation.html#module-euphonic.data.interpolation))
 ```
 from euphonic.data.interpolation import InterpolationData
 
@@ -40,12 +40,12 @@ sf = pdata.calculate_structure_factor(scattering_lengths)
 ebins = np.arange(0, 100, 1.0)
 pdata.calculate_sqw_map(scattering_lengths, ebins, T=100)
 ```
-The calculation functions always return the result. Some calculations also store the result in the object for use by other functions, see [docs](https://euphonic-neutrons.readthedocs.io/en/5_refactor_classes/euphonic.data.phonon.html#euphonic.data.phonon.PhononData.calculate_sqw_map).
+The calculation functions always return the result. Some calculations also store the result in the object for use by other functions, see [docs](https://euphonic.readthedocs.io/en/5_refactor_classes/euphonic.data.phonon.html#euphonic.data.phonon.PhononData.calculate_sqw_map).
 ### Debye-Waller Factor
 This is calculated if `calculate_structure_factor` or `calculate_sqw_map` is called with the `dw_arg` keyword argument. If it's a PhononData object, this can be a seedname of a .phonon file with a grid of points over which to calculate the DW factor. If an InterpolationData object, it can also be a length 3 list (e.g. [3,3,3]) specifying a Monkhorst-Pack grid over which to calculate the DW factor. 
 
 ### Phonon Interpolation
-Interpolating phonons with an InterpolationData object is very simple, and options are set with keyword arguments (see [docs](https://euphonic-neutrons.readthedocs.io/en/5_refactor_classes/euphonic.data.interpolation.html#euphonic.data.interpolation.InterpolationData.calculate_fine_phonons))
+Interpolating phonons with an InterpolationData object is very simple, and options are set with keyword arguments (see [docs](https://euphonic.readthedocs.io/en/5_refactor_classes/euphonic.data.interpolation.html#euphonic.data.interpolation.InterpolationData.calculate_fine_phonons))
 ```
 import numpy as np
 from euphonic.data.interpolation import InterpolationData
@@ -60,7 +60,7 @@ idata.calculate_fine_phonons(qpts, asr='reciprocal', dipole=True)
 `InterpolationData` has quite a few functions and attributes to help with the interpolation, these are hidden from the user by prefixing an underscore e.g. `_calculate_supercell_images`, `_calculate_phases`. These don't show up when using `help(InterpolationData)`, but aren't truly private as they can still be seen by `dir()` by a determined user.
 
 ## Plotting
-All plotting functions are in euphonic/plot, and return a figure object. This object can be manipulated to customise the figure and displayed ([docs](https://euphonic-neutrons.readthedocs.io/en/5_refactor_classes/euphonic.plot.dispersion.html#module-euphonic.plot.dispersion))
+All plotting functions are in euphonic/plot, and return a figure object. This object can be manipulated to customise the figure and displayed ([docs](https://euphonic.readthedocs.io/en/5_refactor_classes/euphonic.plot.dispersion.html#module-euphonic.plot.dispersion))
 
 ```
 from euphonic.data.phonon import PhononData
