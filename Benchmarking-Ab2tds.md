@@ -2,7 +2,7 @@
 
 # Running Ab2tds
 ## Preprocessing steps
-Ab2tds has a few different steps to the calculation (BZ zone reconstruction, DW factor) and each needs specific parameters to match the SimPhony calculation. Each step outputs an .md5 file that must be used as input for the next step:
+Ab2tds has a few different steps to the calculation (BZ zone reconstruction, DW factor) and each needs specific parameters to match the Euphonic calculation. Each step outputs an .md5 file that must be used as input for the next step:
 
 **BZ Reconstruction**
 An example of this input can be found in `lzo/ab2tds/symmetry_input` in the repo (docs [here](http://ftp.esrf.fr/scisoft/AB2TDS/zone_reconstruction.html)). Required params:
@@ -49,7 +49,7 @@ An example input parameter file is at `lzo/ab2tds/fourier_input/011_scan/intensi
 * `bottom_meV=0` Setting to 0 ignores negative frequencies
 * `NEUTRONCALC=1` Needs to be set to 1 for neutron scattering (otherwise it does x-ray)
 * `CohB={'La': 8.24, 'Zr': 7.16, 'O': 5.803}` This must be specified if NEUTRONCALC=1. A dictionary containing the coherent scattering lengths for each atom type
-* `NeutronE=100` **NOTE: SimPhony doesn't use the incident energy in its calculations, so to compare with Ab2tds, the 
+* `NeutronE=100` **NOTE: Euphonic doesn't use the incident energy in its calculations, so to compare with Ab2tds, the 
   following lines must be altered in the `make_TDS_DispersionIntensityCurvesClone.py` and 
   `make_TDS_DispersionIntensityCurves.py` scripts.** Replace:
   ```
@@ -91,29 +91,29 @@ Ab2tds has many output files, examples can be seen in the benchmarking repositor
 * `alongthelineF.dat` Contains the raw (non energy-binned) structure factors for each branch and q-point. Each row is a q-point and each column is a branch
 
 
-# Comparing SimPhony and Ab2tds
+# Comparing Euphonic and Ab2tds
 
 ## Visual comparison
-The following shows an example output from both Ab2tds and SimPhony for an LZO cut at T=100K:  
+The following shows an example output from both Ab2tds and Euphonic for an LZO cut at T=100K:  
 
-|Ab2tds|SimPhony|
+|Ab2tds|Euphonic|
 |------|--------|
-|![](images/simphony-benchmarking/ab2tds_011_cut_T100.png)|![](images/simphony-benchmarking/simphony_011_cut_T100.png)|
+|![](images/euphonic-benchmarking/ab2tds_011_cut_T100.png)|![](images/euphonic-benchmarking/euphonic_011_cut_T100.png)|
 
 These look fairly similar, but if you inspect the intensities more closely at a particular q-point (especially gamma points), the intensities are actually not that similar and there are zig-zag artefacts, which most likely results from the resolution convolution. This can be seen in the following figure:
 
-![](images/simphony-benchmarking/ab2tds_intensities_gamma.png)
+![](images/euphonic-benchmarking/ab2tds_intensities_gamma.png)
 
 To account for this, the raw structure factors in `alongthelineF.dat` can be looked at instead. They have very good agreement, except the Ab2tds interpolation at the gamma points:
 
-![](images/simphony-benchmarking/ab2tds_sf.png) ![](images/simphony-benchmarking/ab2tds_sf_gamma.png)
+![](images/euphonic-benchmarking/ab2tds_sf.png) ![](images/euphonic-benchmarking/ab2tds_sf_gamma.png)
 
 ## Numeric comparison
-There are some ~terrible~ scripts for comparing Ab2tds and SimPhony output in the benchmarking repository. The ones for LZO can be found in the `lzo/ab2tds` directory
-* `check_ab2tds_data.py` This compares the energy binned output from res.dat with the output from SimPhony's calculate_sqw_map function for one of the cuts in the directory (e.g. for LZO 011_scan or 0-1-1_scan). The Ab2tds data shows zig-zag artefacts due to the resolution function (I haven't figured out how to prevent this yet) so this probably isn't the best comparison
-* `check_ab2tds_sf.py` This compares the raw structure factors from alongthelineF.dat with the output from SimPhony's calculate_structure factor function for one of the cuts in the directory (e.g. for LZO 011_scan or 0-1-1_scan). This script also checks the frequencies of each branch for degeneracies and compares the **summed** structure factor for these degenerate branches to account for the fact that the degenerate eigenvectors will be arbitrarily mixed. This prints out the minimum, maximum and mean percentage different between the structure factor calculations for SimPhony's PhononData, SimPhony's InterpolationData, Ab2tds without interpolation, and Ab2tds with interpolation. It also plots the structure factors for those cases at a few arbitrary q-points so the difference can be seen visually.
+There are some ~terrible~ scripts for comparing Ab2tds and Euphonic output in the benchmarking repository. The ones for LZO can be found in the `lzo/ab2tds` directory
+* `check_ab2tds_data.py` This compares the energy binned output from res.dat with the output from Euphonic's calculate_sqw_map function for one of the cuts in the directory (e.g. for LZO 011_scan or 0-1-1_scan). The Ab2tds data shows zig-zag artefacts due to the resolution function (I haven't figured out how to prevent this yet) so this probably isn't the best comparison
+* `check_ab2tds_sf.py` This compares the raw structure factors from alongthelineF.dat with the output from Euphonic's calculate_structure factor function for one of the cuts in the directory (e.g. for LZO 011_scan or 0-1-1_scan). This script also checks the frequencies of each branch for degeneracies and compares the **summed** structure factor for these degenerate branches to account for the fact that the degenerate eigenvectors will be arbitrarily mixed. This prints out the minimum, maximum and mean percentage different between the structure factor calculations for Euphonic's PhononData, Euphonic's InterpolationData, Ab2tds without interpolation, and Ab2tds with interpolation. It also plots the structure factors for those cases at a few arbitrary q-points so the difference can be seen visually.
 ## Performance benchmarking
-It is difficult to directly compare performance as there are many different steps and it depends whether you're comparing SimPhony just reading from a .phonon file, or reading from a .castep_bin file and interpolating, and whether it's Ab2tds with or without interpolation. There is some initial timing data (for LZO) in `lzo/ab2tds/profiling` for Ab2tds.
+It is difficult to directly compare performance as there are many different steps and it depends whether you're comparing Euphonic just reading from a .phonon file, or reading from a .castep_bin file and interpolating, and whether it's Ab2tds with or without interpolation. There is some initial timing data (for LZO) in `lzo/ab2tds/profiling` for Ab2tds.
 
 For each different case the steps that would need to be taken into account and timed would be:  
 **Ab2tds without interpolation**  

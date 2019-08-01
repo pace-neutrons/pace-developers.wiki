@@ -42,7 +42,7 @@ This will introduce some overheads but it is unclear how significant this would 
 - Objective (3) is not being actively worked on.
 It was hoped that ESS effort would be used for this but none has so far been forthcoming.
 
-- Objective (4) is the [Symphony](https://github.com/pace-neutrons/SimPhony) project
+- Objective (4) is the [Euphonic](https://github.com/pace-neutrons/Euphonic) project
 
 - Objective (5) and (6) are not being actively worked on.
 

@@ -1,4 +1,4 @@
-To calculate the structure factor SimPhony uses the following:
+To calculate the structure factor Euphonic uses the following:
 
 <p><img align="center" src="http://chart.apis.google.com/chart?cht=tx&chl=S(Q,{\nu})={\mid}F(Q,{\nu}){\mid}^{2}(n_{\nu}%2B\frac{1}{2}\pm\frac{1}{2})\delta({\omega}\mp{\omega}(q,\nu))"</p>
 
@@ -26,26 +26,26 @@ Where ![alpha], ![beta] run over the 3 Cartesian directions, ![kappa] runs over 
 
 To test the convergence of the Debye-Waller factor with different BZ sampling, I calculated the structure factor for a 20x20x20 Monkhorst-Pack grid between -5 and 5 (I wanted to also try points outside the first BZ) with and without the DW factor. I took the mean percentage difference between the structure factor with and without the DW factor for different DW grids. In theory, if the BZ sampling has been sufficient this value should plateau as finer grids should give the same answer. The percentage difference for different materials can be seen in the following figure:
 
-![](images/simphony-dw-factor/all_log.png)
+![](images/euphonic-dw-factor/all_log.png)
 
 This is surprising, the DW factors for Graphite and Nb are clearly not converged even on a 15^3 grid. They also heavily depend on whether N is even or odd. (It's also strange that the average % difference for lzo is in the thousands, this is because at specific branches at specific q-points where the intensity is small, the intensity actually increases with application of the DW factor due to there being a slightly different cancellation between large numbers when adding up the branches, resulting in the intensity being orders of magnitude bigger, increasing the mean. These magnified intensities are still orders of magnitude below the other intensities though so I don't think it's anything to worry about).  
 
 I then calculated e^-W term for each atom (assuming Q=[1.0, 1.0, 1.0] for simplicity) and plotted these to check. It shows a similar picture:
 
-![](images/simphony-dw-factor/expw_convergence.png)
+![](images/euphonic-dw-factor/expw_convergence.png)
 
 For Graphite and Nb I extended this out to 50^3:
 
-![](images/simphony-dw-factor/expw_convergence_fine.png)
+![](images/euphonic-dw-factor/expw_convergence_fine.png)
 
 Surprisingly even with a 50x50x50 grid Nb and Graphite are barely only constrained to within 1%. This could be due to LZO and Quartz having much flatter bandstructures than Nb and Graphite. Sample bandstructures below:
 
-![](images/simphony-dw-factor/lzo_disp.png)
+![](images/euphonic-dw-factor/lzo_disp.png)
 
-![](images/simphony-dw-factor/quartz_disp.png)
+![](images/euphonic-dw-factor/quartz_disp.png)
 
-![](images/simphony-dw-factor/graphite_disp.png)
+![](images/euphonic-dw-factor/graphite_disp.png)
 
-![](images/simphony-dw-factor/nb_disp.png)
+![](images/euphonic-dw-factor/nb_disp.png)
 
 Careful consideration of the DW grid needed for different materials might be required..

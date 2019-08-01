@@ -5,8 +5,8 @@
     * Functions are easier to find using help()
     * Fewer imports are needed, instead of having to do:
     ```python
-    from simphony.data.phonon import PhononData
-    from simphony.calculate.scattering import structure_factor
+    from euphonic.data.phonon import PhononData
+    from euphonic.calculate.scattering import structure_factor
 
     seedname = 'quartz'
     pdata = PhononData(seedname)
@@ -15,7 +15,7 @@
     ```
     You can do:
     ```python
-    from simphony.data.phonon import PhononData
+    from euphonic.data.phonon import PhononData
 
     seedname = 'quartz'
     pdata = PhononData(seedname)
@@ -27,12 +27,12 @@
 
 ### Classes before refactoring:
 
-![](images/simphony-design/classes_simphony_old_private.png)
+![](images/euphonic-design/classes_euphonic_old_private.png)
 
-![](images/simphony-design/packages_simphony_old.png)
+![](images/euphonic-design/packages_euphonic_old.png)
 
 ### Classes after refactoring:
 
-![](images/simphony-design/classes_simphony_private.png)
+![](images/euphonic-design/classes_euphonic_private.png)
 
-![](images/simphony-design/packages_simphony.png)
+![](images/euphonic-design/packages_euphonic.png)

@@ -5,9 +5,9 @@ Welcome to the pace-developers wiki!
 
 [[Horace framework redesign ideas]]
 
-### SimPhony
-[SimPhony Design](SimPhony-design)
+### Euphonic
+[Euphonic Design](Euphonic-design)
 
-[SimPhony Benchmarking](SimPhony-Benchmarking)
+[Euphonic Benchmarking](Euphonic-Benchmarking)
 
-[SimPhony Debye-Waller Factors](SimPhony-Debye-Waller-Factors)
+[Euphonic Debye-Waller Factors](Euphonic-Debye-Waller-Factors)
