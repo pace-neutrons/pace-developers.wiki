@@ -94,6 +94,8 @@ Computation of full S(Q,w) objects at millions/billions of q-points would be don
 ## Use of symmetry
 Currently Euphonic is dumb and makes no use of symmetry, it calculates for each q-point independently. We have to consider where this would fit in the code and how this could work with other codes (e.g. Greg's code)
 
+Maybe Euphonic could have a 'lightweight' way of mapping points onto the IBZ which would suffice for calculations with tens of thousands of q-points, and the more complex logic of how to effectively sample the IBZ for linear interpolation should be in Horace or another external package.
+
 ## Future direction
 ### General development questions/direction
 - Where should docs be kept? Github Wiki, readthedocs? Somewhere else?
