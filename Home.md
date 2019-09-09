@@ -11,3 +11,5 @@ Welcome to the pace-developers wiki!
 [Euphonic Benchmarking](Euphonic-Benchmarking)
 
 [Euphonic Debye-Waller Factors](Euphonic-Debye-Waller-Factors)
+
+[Euphonic Parallelism](Euphonic-Parallelism)
