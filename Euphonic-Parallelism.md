@@ -18,14 +18,14 @@ I have profiled an eigenvalue/vector calculation over 50,000 q-points on Scarf18
 
 This profiling was done with a MKL-linked Numpy with the number of threads set to 1, and turbo boost turned off. However, the scaling is still not linear, and Quartz and AmSulf scale much better than LZO and Nb. Quartz and AmSulf are dielectric materials so most of the computational time is spent calculating the Ewald dipole correction, whereas in LZO and Nb most of the time is spend creating and diagonalising the dynamical matrix. See the following table:
 
-|      |Ewald Sum|Create Dyn Mat|Diagonalise Dyn Mat|Total|
-|------|---------|--------------|-------------------|-----|
-|LZO   |-        |24.87s (26.2%)|39.78s (42.0%)     |94.77s|
-|Nb    |-        |20.76s (51.0%)|2.58s (6.3%)       |40.71s|
-|Quartz|266.223s (73.1%)|65.21 (17.9%)|11.77s (3.2%)     |364.07s|
-|AmSulf|-               |-            |-                 |-      |
+|      |Ewald Sum      |Create Dyn Mat |Diagonalise Dyn Mat|Total time|
+|------|---------------|---------------|-------------------|----------|
+|LZO   |-              |24.87s (26.2%) |39.78s (42.0%)     |94.77s    |
+|Nb    |-              |20.76s (51.0%) |2.58s (6.3%)       |40.71s    |
+|Quartz|266.22s (73.1%)|65.21 (17.9%)  |11.77s (3.2%)      |364.07s   |
+|AmSulf|7173.75 (78.3%)|1606.60 (17.5%)|259.39 (2.8%)      |9162.34s  |
 
-One possible reason for scaling being poorer for LZO is as the diagonalisation is a very well optimised algorithm, it will probably make good use of the cache, and having multiple processes competing for the same cache may reduce its effectiveness. Scaling probably becomes poor for Nb as the benchmark is probably too short (~5s with 24 procs) so initialising the multiprocessing may take significant portion of the run time.
+One possible reason for scaling being poorer for LZO is as the diagonalisation is a very well optimised algorithm, it will make good use of the cache, and having multiple processes competing for the same cache may reduce its effectiveness. Scaling probably becomes poor for Nb as the benchmark is probably too short (~5s with 24 procs) so initialising the multiprocessing may take a significant portion of the run time.
 
 **Note: Scaling on IDAaaS**
 I've done some initial profiling on IDAaaS, and for some reason the scaling is very poor. Even with Quartz (the best scaling material on the graph above) performance improvement is only seen up to 2 processors. Using more than 2 doesn't give any further performance improvement, whether on an Excitations or Excitations Large machine. In addition, using any more than 1 thread for Openblas is extremely detrimental to performance. I'm still investigating why it won't give performance benefits beyond 2 processors. 
