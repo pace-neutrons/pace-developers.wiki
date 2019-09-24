@@ -24,7 +24,7 @@ Currently, the readers for all CASTEP data (.phonon, .bands, .castep_bin) are in
 
 ## Calculating Data
 
-All functions that calculate something are class functions of one of the above objects. e.g. to calculate the structure factor:
+All functions that calculate something are class methods of one of the above objects. e.g. to calculate the structure factor:
 ```
 import numpy as np
 from euphonic.data.phonon import PhononData
@@ -70,7 +70,7 @@ pdata = PhononData('graphite')
 fig = plot_dispersion(pdata)
 fig.show()
 ```
-Currently the plotting functions are in their own module, rather than being class functions. I haven't decided if this is the best thing to do yet. There are also some functions in plot that probably should be made hidden.
+Currently the plotting functions are in their own module, rather than being class methods. I haven't decided if this is the best thing to do yet. There are also some functions in plot that probably should be made hidden.
 
 ## dispersion.py/dos.py scripts
 These were originally developed to replicate the functionality of CASTEP's dispersion/dos.pl scripts, which read a .phonon/bands file and plot either a dispersion or DOS. They currently can't interpolate phonons, but this might be something that's useful, particularly for DOS. We need to decide what to do about these...
@@ -100,7 +100,7 @@ Maybe Euphonic could have a 'lightweight' way of mapping points onto the IBZ whi
 ### General development questions/direction
 - Where should docs be kept? Github Wiki, readthedocs? Somewhere else?
 - How are we approaching versioning/releases?
-- Should plot functions be class functions?
+- Should plot functions be class methods?
 - What to do about dispersion/dos.py scripts?
 
 ### New features/TODO?
