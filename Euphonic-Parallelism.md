@@ -25,6 +25,15 @@ This profiling was done with a MKL-linked Numpy with the number of threads set t
 |Quartz|266.22s (73.1%)|65.21 (17.9%)  |11.77s (3.2%)      |364.07s   |
 |AmSulf|7173.75 (78.3%)|1606.60 (17.5%)|259.39 (2.8%)      |9162.34s  |
 
+The scaling may also depend on the number of ions/cells, summarised in the following table:
+
+|      |Number of Ions|Number of Cells in Supercell|
+|------|--------------|----------------------------|
+|LZO   |22            |4                           |
+|Nb    |1             |1728                        |
+|Quartz|9             |100                         |
+|AmSulf|60            |60                          |
+
 One possible reason for scaling being poorer for LZO is as the diagonalisation is a very well optimised algorithm, it will make good use of the cache, and having multiple processes competing for the same cache may reduce its effectiveness. Scaling probably becomes poor for Nb as the benchmark is probably too short (~5s with 24 procs) so initialising the multiprocessing may take a significant portion of the run time.
 
 **Note: Scaling on IDAaaS**
