@@ -6,6 +6,8 @@ Welcome to the pace-developers wiki!
 [[Horace framework redesign ideas]]
 
 ### Euphonic
+[Suggested Development Workflow](Euphonic-Development-Workflow)
+
 [Euphonic Design](Euphonic-design)
 
 [Euphonic Benchmarking](Euphonic-Benchmarking)
