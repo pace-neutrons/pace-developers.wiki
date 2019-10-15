@@ -14,5 +14,5 @@ Changes are accepted onto master via pull requests. It is preferred to rebase on
 1. Rebase your branch to master. When on your branch do `git rebase master` and fix any merge conflicts
 2. Run the tests again `python -munittest discover -v test`
 3. Force push the rebased version of your branch upstream, e.g. `git push --force-with-lease origin 5_refactor_classes`
-4. Create a pull request
+4. Create a pull request for your branch
 
