@@ -1,0 +1,40 @@
+## Multiprocessing Profiling
+
+I initially decided to use Python multiprocessing as it is quick and easy to implement, and you can parallelise over the whole (slightly complex) _calculate_phonons_at_q function rather than over small loops. As the q-points are independent, I decided to use multiprocessing.pool.map (see Euphonic's multiprocessing branch for details)
+
+I have profiled an eigenvalue/vector calculation over 50,000 q-points on Scarf18 nodes (Intel Gold 6126) for La2Zr2O7, Niobium, Quartz and Ammonium Sulphate for different numbers of processors:
+
+![](images/euphonic-multiprocessing/walltimes.png)
+
+![](images/euphonic-multiprocessing/speedup.png)
+
+This profiling was done with a MKL-linked Numpy with the number of threads set to 1, and turbo boost turned off. However, the scaling is still not linear, and Quartz and AmSulf scale much better than LZO and Nb. Quartz and AmSulf are dielectric materials so most of the computational time is spent calculating the Ewald dipole correction, whereas in LZO and Nb most of the time is spend creating and diagonalising the dynamical matrix. See the following table:
+
+|      |Ewald Sum      |Create Dyn Mat |Diagonalise Dyn Mat|Total time|
+|------|---------------|---------------|-------------------|----------|
+|LZO   |-              |24.87s (26.2%) |39.78s (42.0%)     |94.77s    |
+|Nb    |-              |20.76s (51.0%) |2.58s (6.3%)       |40.71s    |
+|Quartz|266.22s (73.1%)|65.21 (17.9%)  |11.77s (3.2%)      |364.07s   |
+|AmSulf|7173.75 (78.3%)|1606.60 (17.5%)|259.39 (2.8%)      |9162.34s  |
+
+The scaling may also depend on the number of ions/cells, summarised in the following table:
+
+|      |Number of Ions|Number of Cells in Supercell|
+|------|--------------|----------------------------|
+|LZO   |22            |4                           |
+|Nb    |1             |1728                        |
+|Quartz|9             |100                         |
+|AmSulf|60            |60                          |
+
+One possible reason for scaling being poorer for LZO is as the diagonalisation is a very well optimised algorithm, it will make good use of the cache, and having multiple processes competing for the same cache may reduce its effectiveness. Scaling probably becomes poor for Nb as the benchmark is probably too short (~5s with 24 procs) so initialising the multiprocessing may take a significant portion of the run time.
+
+**Note: Scaling on IDAaaS**
+I've done some initial profiling on IDAaaS, and for some reason the scaling is very poor. Even with Quartz (the best scaling material on the graph above) performance improvement is only seen up to 2 processors. Using more than 2 doesn't give any further performance improvement, whether on an Excitations or Excitations Large machine. In addition, using any more than 1 thread for Openblas is extremely detrimental to performance. I'm still investigating why it won't give performance benefits beyond 2 processors. 
+
+## Multiprocessing Disadvantages
+* **Windows/Linux differences** - On Linux, os.fork() is used by multiprocessing to create new processes, but this isn't supported on Windows, so instead os.spawn() is used to create entirely new processes. This can cause a few issues:
+    - Shared memory arrays (e.g. to hold eigenvectors) can't be used, as on Windows the spawned processes can't modify the same memory. So the eigenvectors have to instead be returned from the multiprocessing pool, which wastes computation as then the results from all the processes have to be stacked into a single array. Also, this can cause a MaybeEncodingError if the eigenvectors from too many q-points are returned at once. However, I have only seen this for AmSulf for 2 processors and 50,000 q-points. There is now a _qchunk keyword argument to get around this.
+    - This means that each process that is spawned has to import the main Python script, so if the original script is not contained within an `if __name__ == '__main__'` block, this can lead to processes recursively being spawned, see 'Safe importing of main module' https://docs.python.org/2/library/multiprocessing.html#windows
+    - Functions need to be pickleable to be sent between processes, so to enable pickling of _calculate_phonons_at_q (a method bound to the InterpolationData class) the pickling function needs to be modified with an ugly bit of code. See the top of euphonic/data/interpolation.py in the multiprocessing branch
+* **Stopping execution** - If the Python script is exited (e.g. ctrl + C) while multiple processes are running, it may fail to exit properly, with unexpected results such as recursively throwing errors, or silently keeping orphaned Python processes running, which then need to be killed manually
+* **MATLAB integration** - Officially, Matlab doesn't support Python multiprocessing, it seems to work fine when run through Matlab 2019a (it doesn't work for older versions unless a small alteration is made to the `toolbox/matlab/external/interfaces/python/+python/+internal/redirectstdout.m` file). In addition, it appears that on IDAaaS, multiprocessing actually spawns multiple Matlab (rather than Python processes). This uses more memory (and maybe more licenses?) but I'm not sure what causes this currently. Running on Windows they show up as Python processes.
