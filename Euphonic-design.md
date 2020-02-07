@@ -1,5 +1,3 @@
-Note: Euphonic has just been refactored, for details see the [refactoring page](Euphonic-refactoring). To avoid confusion the following will refer to the refactored version.
-
 ## Classes <img align="right" src="images/euphonic-design/classes_euphonic_min.png">
 
 All Euphonic objects are based on a main `Data` superclass, which contains any functions that can apply to both vibrational or electronic data e.g. DOS calculations. They are found in euphonic/data
