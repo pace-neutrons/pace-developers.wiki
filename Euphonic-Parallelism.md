@@ -8,6 +8,6 @@ Due to Python's global interpreter lock which prevents multiple Python threads f
 
 ### Implementation
 
-I initially decided to implement parallelism using Python's multiprocessing module as it was quick and easy to implement, however I found it had a lot of limitations and the scaling wasn't great. For more details see [Euphonic Multiprocessing](Euphonic-Multiprocessing).
+I initially decided to implement parallelism using Python's multiprocessing module as it was quick and easy to implement, however I found it had a lot of limitations and the scaling was poor. For more details see [Euphonic Multiprocessing](Euphonic-Multiprocessing).
 
 Due to the above issues with Python Multiprocessing I have instead started to investigate writing the loop over Q-points with C and OpenMP using the CPython API. For details see [Euphonic C Multithreading](Euphonic-C-Multithreading)
