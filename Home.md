@@ -9,15 +9,3 @@ Note: Design and development documentation for Horace and Herbert are stored in 
 [Architectural Decision Records](https://github.com/pace-neutrons/Horace/tree/master/documentation/adr/)
 
 [Test Plan](https://github.com/pace-neutrons/Horace/tree/master/documentation/stp/test-plan.md)
-
-
-### Euphonic
-[Suggested Development Workflow](Euphonic-Development-Workflow)
-
-[Euphonic Design](Euphonic-design)
-
-[Euphonic Benchmarking](Euphonic-Benchmarking)
-
-[Euphonic Debye-Waller Factors](Euphonic-Debye-Waller-Factors)
-
-[Euphonic Parallelism](Euphonic-Parallelism)
